@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>半日姑苏 · 在平江路的第七座石桥上，等一场雨</title>
+<meta name="description" content="半日姑苏：一条河、七座桥、一碗面。苏州古城微旅行图文专题，附「半日姑苏」系列海报六张。" />
+<meta name="theme-color" content="#f4efe5" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b05044'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23f8f3e8' font-family='serif'%3E姑苏%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#2b3a44; --ink-2:#3c4b55; --ink-3:#5d6a71; --grey:#6b767c;
+  --paper:#f4efe5; --paper-2:#efe7d9; --paper-3:#e8ddca;
+  --line:rgba(43,58,68,.16); --line-2:rgba(43,58,68,.3);
+  --red:#b05044; --sage:#a9b8b2; --sage-2:#cfdcd6; --ochre:#c8a05a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"Helvetica Neue","Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-weight:300;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(120% 70% at 50% 0%,#f8f4ec 0%,rgba(248,244,236,0) 60%),
+                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.36 0 0 0 0 0.3 0 0 0 0.028 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection{background:rgba(176,80,68,.16)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1280px,100%);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--grey)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(244,239,229,.82);backdrop-filter:blur(14px) saturate(1.05);border-bottom:1px solid var(--line)}
+.topbar .inner{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.16em}
+.brand .seal{width:27px;height:27px;background:var(--red);color:#f8f3e8;display:grid;place-items:center;font-size:11px;line-height:1;letter-spacing:0;box-shadow:inset 0 0 0 1.5px rgba(248,243,232,.5)}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:13px;letter-spacing:.14em;color:var(--ink-3)}
+.nav a{padding:6px 0;position:relative;transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--ink)}
+.nav a:hover::after,.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.topbar .tools{display:flex;align-items:center;gap:10px;margin-left:8px}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--ink-3);transition:.25s}
+.icon-btn:hover{background:rgba(43,58,68,.05);color:var(--ink)}
+.icon-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f6f1e6}
+.icon-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.4}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--red);z-index:70;width:0;transition:width .1s linear}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:calc(64px + clamp(40px,7vw,90px)) 0 clamp(40px,6vw,80px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .vertical-en{position:absolute;right:calc(var(--pad) * .35);top:110px;writing-mode:vertical-rl;font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:rgba(43,58,68,.34);pointer-events:none}
+.hero .disc{position:absolute;left:-160px;bottom:-190px;width:460px;height:460px;border:1px solid var(--line);border-radius:50%;pointer-events:none}
+.hero .disc::after{content:"";position:absolute;inset:16px;border:1px solid rgba(200,160,90,.35);border-radius:50%}
+.h-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.h-eyebrow .line{width:44px;height:1px;background:var(--line-2)}
+h1{margin:0;font-weight:200;font-size:clamp(52px,8.4vw,124px);line-height:1.02;letter-spacing:.04em}
+h1 .sub{display:block;margin-top:14px;font-size:clamp(17px,2.2vw,25px);font-weight:300;letter-spacing:.06em;color:var(--ink-2);line-height:1.7}
+.dek{margin:30px 0 0;max-width:46ch;font-size:clamp(15px,1.35vw,17px);line-height:2.05;color:var(--ink-2)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--grey)}
+.meta-row span{display:inline-flex;align-items:center;gap:8px}
+.meta-row i{width:4px;height:4px;border-radius:50%;background:var(--red);display:inline-block}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;font-size:14px;letter-spacing:.12em;transition:.3s}
+.btn:hover{background:var(--ink);color:#f6f1e6}
+.btn.ghost{border-color:var(--line-2);color:var(--ink-3)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+.poster-figure{position:relative;justify-self:end;width:min(420px,100%)}
+.poster-figure .frame{position:relative;transform:rotate(-1.4deg);box-shadow:0 28px 60px -30px rgba(43,58,68,.45),0 2px 0 rgba(255,255,255,.6) inset;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.poster-figure:hover .frame{transform:rotate(0deg) translateY(-6px)}
+.poster-figure picture,.fig picture,.card picture,.aside-card picture{display:block}.poster-figure img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--paper-2)}
+.poster-figure figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--grey)}
+.poster-figure .tape{position:absolute;top:-10px;left:50%;translate:-50% 0;width:88px;height:22px;background:rgba(200,160,90,.3);border:1px solid rgba(200,160,90,.3);z-index:2;transform:rotate(-2deg)}
+
+/* rain canvas */
+#rain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;z-index:1}
+#rain.on{opacity:.75}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:rgba(255,255,255,.16)}
+.marquee .track{display:flex;gap:48px;width:max-content;animation:slide 34s linear infinite;font-size:15px;letter-spacing:.3em;color:var(--ink-3);white-space:nowrap}
+.marquee span{display:inline-flex;align-items:center;gap:48px}
+.marquee span::after{content:"·";color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+/* ---------- section shell ---------- */
+section{position:relative}
+.sec{padding:clamp(56px,8vw,110px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,4vw,52px)}
+.sec-head .left{display:flex;align-items:baseline;gap:18px}
+.sec-no{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--red);border:1px solid rgba(176,80,68,.4);padding:3px 7px}
+.sec-head h2{margin:0;font-weight:300;font-size:clamp(24px,3vw,36px);letter-spacing:.12em}
+.sec-head .en{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;padding-bottom:6px}
+
+/* ---------- itinerary ---------- */
+.itin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(24px,4vw,64px);align-items:start}
+.stops{position:relative}
+.stops::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.stop{position:relative;display:grid;grid-template-columns:16px 74px 1fr;gap:16px;align-items:baseline;padding:18px 0;width:100%;text-align:left;border:0;background:none;cursor:pointer;color:inherit;transition:opacity .3s}
+.stop::before{content:"";width:15px;height:15px;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);position:relative;z-index:1;transition:.3s;margin-top:2px}
+.stop .time{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--grey)}
+.stop .name{font-size:18px;letter-spacing:.08em}
+.stop .hint{display:block;font-size:12px;letter-spacing:.06em;color:var(--grey);margin-top:4px;opacity:0;max-height:0;overflow:hidden;transition:.35s}
+.stop[aria-selected="true"]::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(176,80,68,.12)}
+.stop[aria-selected="true"] .name{color:var(--red)}
+.stop[aria-selected="true"] .hint{opacity:1;max-height:40px}
+.stop:hover .name{color:var(--red)}
+.stop-panel{position:relative;border:1px solid var(--line);background:rgba(255,255,255,.34);padding:clamp(20px,2.6vw,34px);min-height:340px}
+.stop-panel .pt{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--grey);text-transform:uppercase}
+.stop-panel h3{margin:16px 0 12px;font-size:clamp(22px,2.4vw,30px);font-weight:300;letter-spacing:.08em}
+.stop-panel p{margin:0;font-size:15px;line-height:2;color:var(--ink-2)}
+.stop-panel .thumb{margin-top:22px;display:flex;gap:14px;align-items:center}
+.stop-panel .thumb img{width:74px;height:99px;object-fit:cover;border:1px solid var(--line)}
+.stop-panel .thumb span{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--grey)}
+.panel-index{position:absolute;right:18px;top:16px;font-size:44px;font-weight:200;color:rgba(43,58,68,.16);letter-spacing:.02em}
+
+/* ---------- article ---------- */
+.read{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:clamp(28px,5vw,72px);align-items:start}
+.prose{font-size:clamp(16px,1.45vw,18.5px);line-height:2.15;letter-spacing:.02em;color:var(--ink-2);max-width:40em;transition:writing-mode .3s}
+.prose p{margin:0 0 1.9em}
+.prose p:first-of-type::first-letter{float:left;font-size:3.6em;line-height:.86;padding:.06em .12em 0 0;color:var(--red);font-weight:300}
+.prose.vertical{writing-mode:vertical-rl;text-orientation:mixed;max-height:min(66vh,620px);height:min(66vh,620px);overflow-x:auto;overflow-y:hidden;line-height:2.2;padding:4px 2px;font-size:17px}
+.prose.vertical p{margin:0 0 0 2em}
+.prose.vertical p:first-of-type::first-letter{float:none;font-size:inherit;color:inherit;padding:0}
+.article-tools{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--grey)}
+.switch{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:2px}
+.switch button{padding:5px 12px;border-radius:999px;font-size:10px;letter-spacing:.14em;color:var(--grey);transition:.25s}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#f6f1e6}
+.pullquote{margin:clamp(36px,5vw,64px) 0;padding:26px 0 26px 28px;border-left:2px solid var(--red);font-size:clamp(20px,2.3vw,27px);line-height:1.8;font-weight:300;letter-spacing:.04em;color:var(--ink)}
+.pullquote small{display:block;margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--grey)}
+.fig{margin:clamp(32px,4vw,52px) 0}
+.fig img{width:100%;border:1px solid var(--line);background:var(--paper-2)}
+.fig figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:var(--grey);line-height:1.7}
+.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,26px);margin:clamp(32px,4vw,52px) 0}
+.fig-pair .fig{margin:0}
+.aside{position:sticky;top:96px;display:grid;gap:18px}
+.aside-card{border:1px solid var(--line);background:rgba(255,255,255,.32);padding:20px}
+.aside-card .k{font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--grey);text-transform:uppercase}
+.aside-card .v{margin-top:10px;font-size:14px;line-height:1.95;color:var(--ink-2)}
+.aside-card img{width:100%;border:1px solid var(--line);margin-top:14px}
+.aside-card a.more{display:inline-flex;margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--red);border-bottom:1px solid rgba(176,80,68,.4);padding-bottom:3px}
+
+/* ---------- bridges ---------- */
+.bridge-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);align-items:center}
+.bridge-stage{border:1px solid var(--line);background:rgba(255,255,255,.28);padding:clamp(16px,3vw,34px);position:relative}
+.bridge-stage svg{width:100%;height:auto;display:block}
+.bridge-stage .arc{fill:none;stroke:var(--ink);stroke-linecap:round;cursor:pointer;transition:stroke .3s,opacity .3s}
+.bridge-stage .arc:hover{stroke:var(--red)}
+.bridge-stage .arc.done{stroke:var(--red)}
+.bridge-stage .hint{position:absolute;left:50%;bottom:12px;translate:-50% 0;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--grey)}
+.bridge-info .count{font-size:clamp(48px,6vw,76px);font-weight:200;line-height:1;letter-spacing:.02em}
+.bridge-info .count small{font-size:18px;color:var(--grey);letter-spacing:.1em}
+.bridge-info p{margin:18px 0 0;font-size:15px;line-height:2;color:var(--ink-2);min-height:96px}
+.bridge-info .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.bridge-info .tags button{font-family:var(--sans);font-size:10px;letter-spacing:.14em;padding:6px 10px;border:1px solid var(--line-2);color:var(--grey);transition:.25s}
+.bridge-info .tags button:hover{color:var(--red);border-color:rgba(176,80,68,.5)}
+.bridge-info .tags button.on{background:var(--ink);color:#f6f1e6;border-color:var(--ink)}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.card{position:relative;text-align:left;border:0;padding:0;background:none;cursor:pointer;color:inherit}
+.card .imgwrap{overflow:hidden;border:1px solid var(--line);background:var(--paper-2);position:relative}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.035)}
+.card .no{position:absolute;top:10px;left:10px;font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:#f6f1e6;background:rgba(43,58,68,.72);padding:3px 7px;backdrop-filter:blur(4px)}
+.card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font-size:13px;letter-spacing:.06em;color:var(--ink-2)}
+.card .cap em{font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.16em;color:var(--grey)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(28,32,34,.86);backdrop-filter:blur(8px);padding:clamp(14px,3vw,40px)}
+.lb.open{display:grid}
+.lb img{max-height:86vh;max-width:min(92vw,720px);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.lb .bar{position:absolute;left:0;right:0;bottom:0;padding:16px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;color:#e8e1d2;font-family:var(--sans);font-size:11px;letter-spacing:.2em}
+.lb .close{position:absolute;top:14px;right:18px;color:#e8e1d2;font-family:var(--sans);font-size:11px;letter-spacing:.2em;padding:10px}
+.lb .nav-btn{position:absolute;top:50%;translate:0 -50%;color:#e8e1d2;padding:14px;font-size:26px;line-height:1;opacity:.8;transition:.25s}
+.lb .nav-btn:hover{opacity:1}
+.lb .prev{left:8px}.lb .next{right:8px}
+.lb a.dl{color:#e8e1d2;border-bottom:1px solid rgba(232,225,210,.4);padding-bottom:2px}
+
+/* ---------- about / footer ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);border-top:1px solid var(--line);padding-top:clamp(30px,4vw,50px)}
+.about h3{margin:0 0 16px;font-weight:300;font-size:22px;letter-spacing:.1em}
+.about p{margin:0 0 1em;font-size:14px;line-height:2;color:var(--ink-2)}
+.about .credits{font-family:var(--sans);font-size:11px;letter-spacing:.14em;line-height:2.2;color:var(--grey)}
+.about .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{padding:34px 0 46px;border-top:1px solid var(--line);margin-top:clamp(48px,7vw,90px)}
+footer .inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;color:var(--grey)}
+footer .seal-sm{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--red);color:#f8f3e8;font-family:var(--serif);font-size:9px;letter-spacing:0;margin-right:8px;vertical-align:-6px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .poster-figure{justify-self:start;width:min(380px,86%)}
+  .hero .vertical-en{display:none}
+  .itin,.read,.bridge-wrap,.about{grid-template-columns:1fr}
+  .aside{position:static;grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prose.vertical{height:min(58vh,520px);max-height:min(58vh,520px)}
+}
+@media (max-width:680px){
+  .nav{display:none}
+  .topbar .inner{gap:10px;height:56px}
+  .brand{gap:8px;font-size:12.5px;letter-spacing:.08em;white-space:nowrap}
+  .brand .seal{width:24px;height:24px;font-size:10px}
+  .topbar .tools{gap:6px;margin-left:auto}
+  .icon-btn{height:30px;padding:0 10px;font-size:10px;letter-spacing:.06em;white-space:nowrap;gap:5px}
+  .icon-btn svg{width:12px;height:12px}
+  .hero{padding-top:calc(56px + 44px)}
+  .gallery{grid-template-columns:1fr}
+  .fig-pair{grid-template-columns:1fr}
+  .aside{grid-template-columns:1fr}
+  .stop{grid-template-columns:16px 60px 1fr}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .prose.vertical{height:min(52vh,440px);max-height:min(52vh,440px)}
+  .lb img{max-height:78vh}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap inner">
+    <a class="brand" href="#top"><span class="seal">姑苏</span><span>半日姑苏</span></a>
+    <nav class="nav" aria-label="章节">
+      <a href="#route">行程</a>
+      <a href="#read">走读</a>
+      <a href="#bridges">数桥</a>
+      <a href="#posters">海报</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="rain-toggle" aria-pressed="false" title="下点雨">
+        <svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.6A3.5 3.5 0 0 1 17.5 15"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>
+        等一场雨
+      </button>
+      <a class="icon-btn" href="h5/" title="H5 微场景">
+        <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
+        H5 微场景
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="rain"></canvas>
+    <div class="disc" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="vertical-en" aria-hidden="true">SUZHOU · PINGJIANG ROAD · A HALF DAY</div>
+      <div class="hero-grid">
+        <div>
+          <div class="h-eyebrow"><span class="line"></span><span class="eyebrow">苏州古城微旅行 · 图文系列 · 第 01 期</span></div>
+          <h1>半日姑苏<span class="sub">在平江路的第七座石桥上，等一场雨</span></h1>
+          <p class="dek">如果你只有一个下午，别去拙政园排队，也别去山塘街挤人。从临顿路地铁站出来往北走三百米，拐进钮家巷，苏州才真正开始。</p>
+          <div class="meta-row">
+            <span><i></i>一条河 · 七座桥 · 一碗面</span>
+            <span><i></i>撰文 / 设计：梁昱</span>
+            <span><i></i>阅读约 <b id="readtime">7</b> 分钟</span>
+            <span><i></i>海报 6 张</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#read">开始走读<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn ghost" href="#posters">看六张海报<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M8 20V10M13 20V6M18 20v-7"/></svg></a>
+          </div>
+        </div>
+        <figure class="poster-figure reveal">
+          <div class="frame"><picture><source srcset="assets/poster-01.webp" type="image/webp" /><img src="assets/poster-01.png" alt="「半日姑苏」系列海报第 01 期：一条河、七座桥、一碗面" /></picture></div>
+          <figcaption><span>POSTER 01 — 半日姑苏</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>把半天交给一条河</span><span>七座桥</span><span>一碗头汤面</span><span>一重门，一重景</span><span>一盏碧螺春</span><span>等一场雨</span>
+      <span>把半天交给一条河</span><span>七座桥</span><span>一碗头汤面</span><span>一重门，一重景</span><span>一盏碧螺春</span><span>等一场雨</span>
+    </div>
+  </div>
+
+  <!-- ROUTE -->
+  <section class="sec" id="route">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="left"><span class="sec-no">01</span><h2>半日行程</h2></div>
+        <span class="en">A Half-Day Route</span>
+      </div>
+      <div class="itin">
+        <div class="stops" role="tablist" aria-label="半日行程">
+          <button class="stop" role="tab" aria-selected="true" data-i="0"><span></span><span class="time">09:00</span><span><span class="name">平江路</span><span class="hint">从钮家巷拐进去，数七座桥</span></span></button>
+          <button class="stop" role="tab" aria-selected="false" data-i="1"><span></span><span class="time">12:00</span><span><span class="name">同得兴</span><span class="hint">一碗枫镇大肉面，讲究头汤</span></span></button>
+          <button class="stop" role="tab" aria-selected="false" data-i="2"><span></span><span class="time">14:00</span><span><span class="name">耦园</span><span class="hint">月洞门、竹子、廊下的评弹</span></span></button>
+          <button class="stop" role="tab" aria-selected="false" data-i="3"><span></span><span class="time">16:00</span><span><span class="name">临水茶馆</span><span class="hint">一盏碧螺春，看太阳沉下去</span></span></button>
+          <button class="stop" role="tab" aria-selected="false" data-i="4"><span></span><span class="time">17:30</span><span><span class="name">归途</span><span class="hint">桥上灯亮，半天用完</span></span></button>
+        </div>
+        <div class="stop-panel">
+          <span class="panel-index" id="panel-index">01</span>
+          <div class="pt" id="panel-time">09:00 · 第一站</div>
+          <h3 id="panel-title">平江路</h3>
+          <p id="panel-text">上午九点的平江路还没有醒透，河水是青灰色的。沿河的老墙爬着薜荔，埠头边有人在洗菜，橹声从桥洞底下滑过去。从南头到北头，一共要过七座石桥。</p>
+          <div class="thumb"><img id="panel-img" src="assets/poster-01.png" alt="" /><span id="panel-cap">POSTER 01 · 半日姑苏</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- READ -->
+  <section class="sec" id="read" style="background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0))">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="left"><span class="sec-no">02</span><h2>走读</h2></div>
+        <span class="en">Walking Notes</span>
+      </div>
+      <div class="read">
+        <div>
+          <div class="article-tools">
+            <span>排版</span>
+            <div class="switch" role="group" aria-label="排版方向">
+              <button id="mode-h" aria-pressed="true">横排</button>
+              <button id="mode-v" aria-pressed="false">竖排</button>
+            </div>
+            <span id="mode-note">适合屏幕阅读</span>
+          </div>
+          <div class="prose" id="prose">
+            <p>如果你只有一个下午，我建议你别去拙政园排队，也别去山塘街挤人。从临顿路地铁站出来往北走三百米，拐进钮家巷，苏州才真正开始。巷子很窄，两侧是白墙黛瓦，墙根有猫，晾衣绳上挂着蓝印花布，风一过，整条巷子都是软的。</p>
+            <p>上午九点的平江路还没有醒透，河水是青灰色的，像一块被反复摩挲过的玉。沿河的老墙爬着薜荔，埠头边有人在洗菜，橹声从桥洞底下滑过去，一晃就没影了。你可以数一数，从南头到北头，一共要过七座石桥。第三座桥头有个卖糖粥的阿婆，第七座桥上，最适合等一场雨——雨落下来的时候，桥面会亮起一层薄薄的光，撑伞的人从光里走过去，像一帧慢镜头。</p>
+            <p>中午去同得兴吃一碗枫镇大肉面。苏式面的讲究全在“头汤”两个字：水宽、面硬、汤清，浇头单独盛一只小碟。面端上来先别拌，喝一口原汤，是清甜的；再把焖肉压进汤里，等它化开一层油花，面才好入口。吃面的老苏州不说话，只听见吸面的声音，和碗底碰桌的一声轻响。</p>
+            <p>下午两点，去耦园。这座园子小、人少，最像“过日子的园林”。站在月洞门前看出去，一重门框住一丛竹，再一重框住一池水，人站在门里，就成了别人镜头里的景。廊下有评弹，一句“月落乌啼霜满天”唱得又慢又长，听不懂词也没关系，那个调子本身就是苏州的方言。</p>
+            <p>四点，回到河边找一家临水的茶馆坐下，点一盏碧螺春，看船过去、看人过去、看太阳一寸一寸沉到瓦檐后面。你会发现，苏州的好不在景点里，而在这些“什么都没做”的时间里。</p>
+            <p>如果你也走了这样半天，欢迎把照片和路线发给我们。下一条半日线路，也许是“山塘街的清晨”，也许是“一碗头汤面的朝圣”。苏州那么大，我们慢慢走。</p>
+          </div>
+
+          <div class="pullquote">
+            「苏州的好不在景点里，而在这些什么都没有做的时间里。」
+            <small>—— 走读笔记 · 下午四点，临水茶馆</small>
+          </div>
+
+          <figure class="fig reveal">
+            <picture><source srcset="assets/poster-02.webp" type="image/webp" /><img src="assets/poster-02.png" alt="「半日姑苏」系列海报第 02 期：一碗苏式面，半座姑苏城" loading="lazy" /></picture>
+            <figcaption><span>POSTER 02 — 一碗苏式面，半座姑苏城</span><span>枫镇大肉面 · 讲究一碗头汤</span></figcaption>
+          </figure>
+
+          <div class="fig-pair">
+            <figure class="fig reveal">
+              <picture><source srcset="assets/poster-03.webp" type="image/webp" /><img src="assets/poster-03.png" alt="「半日姑苏」系列海报第 03 期：一重门，一重景" loading="lazy" /></picture>
+              <figcaption><span>POSTER 03 — 耦园</span><span>月洞门</span></figcaption>
+            </figure>
+            <figure class="fig reveal">
+              <picture><source srcset="assets/poster-04.webp" type="image/webp" /><img src="assets/poster-04.png" alt="「半日姑苏」系列海报第 04 期：月落乌啼霜满天" loading="lazy" /></picture>
+              <figcaption><span>POSTER 04 — 评弹</span><span>廊下三弦</span></figcaption>
+            </figure>
+          </div>
+
+          <figure class="fig reveal">
+            <picture><source srcset="assets/poster-05.webp" type="image/webp" /><img src="assets/poster-05.png" alt="「半日姑苏」系列海报第 05 期：一盏碧螺春" loading="lazy" /></picture>
+            <figcaption><span>POSTER 05 — 一盏碧螺春</span><span>临水茶馆 · 下午四点</span></figcaption>
+          </figure>
+        </div>
+
+        <aside class="aside">
+          <div class="aside-card reveal">
+            <div class="k">本期路线</div>
+            <div class="v">临顿路 → 钮家巷 → 平江路（七桥）→ 同得兴 → 耦园 → 临水茶馆</div>
+          </div>
+          <div class="aside-card reveal">
+            <div class="k">头汤面</div>
+            <div class="v">水宽、面硬、汤清；浇头另碟。先喝一口原汤，再把焖肉压进汤里等油花化开。</div>
+          </div>
+          <div class="aside-card reveal">
+            <div class="k">六张海报</div>
+            <picture><source srcset="assets/poster-06.webp" type="image/webp" /><img src="assets/poster-06.png" alt="海报第 06 期：七座桥，一条河" loading="lazy" /></picture>
+            <a class="more" href="#posters">看全部海报 →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGES -->
+  <section class="sec" id="bridges">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="left"><span class="sec-no">03</span><h2>数七座桥</h2></div>
+        <span class="en">Seven Stone Bridges</span>
+      </div>
+      <div class="bridge-wrap">
+        <div class="bridge-stage reveal">
+          <svg viewBox="0 0 900 420" role="group" aria-label="七座石桥">
+            <g stroke="#2b3a44" stroke-width="1" opacity=".18">
+              <line x1="60" y1="360" x2="840" y2="360" />
+            </g>
+            <path class="arc" data-b="1" d="M120 360 A 330 330 0 0 1 780 360" stroke-width="2.6" opacity=".42"/>
+            <path class="arc" data-b="2" d="M168 360 A 282 282 0 0 1 732 360" stroke-width="3" opacity=".52"/>
+            <path class="arc" data-b="3" d="M216 360 A 234 234 0 0 1 684 360" stroke-width="3.4" opacity=".62"/>
+            <path class="arc" data-b="4" d="M264 360 A 186 186 0 0 1 636 360" stroke-width="3.8" opacity=".72"/>
+            <path class="arc" data-b="5" d="M312 360 A 138 138 0 0 1 588 360" stroke-width="4.2" opacity=".82"/>
+            <path class="arc" data-b="6" d="M360 360 A 90 90 0 0 1 540 360" stroke-width="4.6" opacity=".9"/>
+            <path class="arc" data-b="7" d="M408 360 A 42 42 0 0 1 492 360" stroke-width="5" opacity="1"/>
+            <g font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#6b767c" letter-spacing="2">
+              <text x="120" y="392">01</text><text x="168" y="392">02</text><text x="216" y="392">03</text><text x="264" y="392">04</text>
+              <text x="312" y="392">05</text><text x="360" y="392">06</text><text x="408" y="392">07</text>
+            </g>
+          </svg>
+          <span class="hint">点一条桥弧，把桥数过去</span>
+        </div>
+        <div class="bridge-info reveal">
+          <div class="count"><span id="bridge-count">0</span><small> / 7 座</small></div>
+          <p id="bridge-text">从南头到北头，一共要过七座石桥。第三座桥头有个卖糖粥的阿婆，第七座桥上，最适合等一场雨。</p>
+          <div class="tags" id="bridge-tags"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTERS -->
+  <section class="sec" id="posters" style="background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="left"><span class="sec-no">04</span><h2>六张海报</h2></div>
+        <span class="en">Poster Series · 1080 × 1440</span>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p style="margin-top:26px;font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;color:var(--grey)">
+        点击任意一张查看大图 · 也可在 H5 微场景中逐张滑动浏览
+      </p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <h3>关于这个系列</h3>
+          <p>「半日姑苏」是一组苏州古城微旅行的图文记录：一条河、七座桥、一碗面，一个下午就够。每期一张海报、一段走读，尽量慢，尽量少。</p>
+          <p>本站的页面排版、海报与 H5 微场景，均由这组素材重新编排而成。</p>
+          <div class="links">
+            <a class="btn" href="h5/">进入 H5 微场景<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn ghost" href="#posters">再看海报</a>
+          </div>
+        </div>
+        <div>
+          <h3>版权与说明</h3>
+          <div class="credits">
+            撰文 / 设计：梁昱<br />
+            海报：1080 × 1440 PNG · 共 6 张<br />
+            字体：Noto Serif SC（思源宋体）<br />
+            文中路线与店铺为写作需要，出行前请再确认营业时间。
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div class="inner">
+          <span><span class="seal-sm">姑苏</span>半日姑苏 · 苏州古城微旅行</span>
+          <span>H5 微场景 · 六张同风格海报</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="海报大图">
+  <button class="close" id="lb-close">关闭 ESC</button>
+  <button class="nav-btn prev" id="lb-prev" aria-label="上一张">‹</button>
+  <img id="lb-img" src="" alt="" />
+  <button class="nav-btn next" id="lb-next" aria-label="下一张">›</button>
+  <div class="bar"><span id="lb-cap"></span><a class="dl" id="lb-dl" href="#" download>下载 PNG</a></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- reading progress + nav ---------- */
+  var progress = $("#progress");
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var navLinks = $$(".nav a");
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  if ("IntersectionObserver" in window) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = sections.indexOf(e.target);
+        navLinks.forEach(function (a, k) { a.setAttribute("aria-current", k === i ? "true" : "false"); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function (s) { if (s) navObs.observe(s); });
+
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    window.__revObs = revObs;
+    $$(".reveal").forEach(function (el) { revObs.observe(el); });
+  } else {
+    $$(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- reading time ---------- */
+  var words = ($("#prose") || {}).innerText || "";
+  var minutes = Math.max(1, Math.round(words.replace(/\s/g, "").length / 380));
+  $("#readtime").textContent = minutes;
+
+  /* ---------- itinerary ---------- */
+  var STOPS = [
+    { t: "09:00", n: "平江路", k: "第一站", p: "上午九点的平江路还没有醒透，河水是青灰色的。沿河的老墙爬着薜荔，埠头边有人在洗菜，橹声从桥洞底下滑过去。可以数一数，从南头到北头，要过七座石桥。", img: "assets/poster-01.webp", cap: "POSTER 01 · 半日姑苏" },
+    { t: "12:00", n: "同得兴", k: "第二站", p: "一碗枫镇大肉面。水宽、面硬、汤清，浇头单独盛一只小碟。先喝一口原汤，清甜的；再把焖肉压进汤里，等它化开一层油花。", img: "assets/poster-02.webp", cap: "POSTER 02 · 一碗苏式面" },
+    { t: "14:00", n: "耦园", k: "第三站", p: "园子小、人少，最像“过日子的园林”。月洞门里一重门框住竹，再一重框住水；廊下有评弹，一句“月落乌啼霜满天”唱得又慢又长。", img: "assets/poster-03.webp", cap: "POSTER 03 · 一重门，一重景" },
+    { t: "16:00", n: "临水茶馆", k: "第四站", p: "回到河边坐下，点一盏碧螺春，看船过去、人过去、太阳一寸一寸沉到瓦檐后面。苏州的好，在这些什么都没做的时间里。", img: "assets/poster-05.webp", cap: "POSTER 05 · 一盏碧螺春" },
+    { t: "17:30", n: "归途", k: "尾声", p: "桥上灯亮起来，七座桥走完了，半天也用完了。下一条半日线路，也许是“山塘街的清晨”，也许是“一碗头汤面的朝圣”。", img: "assets/poster-06.webp", cap: "POSTER 06 · 七座桥，一条河" }
+  ];
+  var stops = $$(".stop");
+  function selectStop(i) {
+    stops.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    var d = STOPS[i];
+    $("#panel-time").textContent = d.t + " · " + d.k;
+    $("#panel-title").textContent = d.n;
+    $("#panel-text").textContent = d.p;
+    $("#panel-img").src = d.img;
+    $("#panel-img").alt = d.cap;
+    $("#panel-cap").textContent = d.cap;
+    $("#panel-index").textContent = "0" + (i + 1);
+  }
+  stops.forEach(function (b) { b.addEventListener("click", function () { selectStop(+b.dataset.i); }); });
+
+  /* ---------- horizontal / vertical typesetting ---------- */
+  var prose = $("#prose"), note = $("#mode-note");
+  function setMode(v) {
+    prose.classList.toggle("vertical", v);
+    $("#mode-v").setAttribute("aria-pressed", v ? "true" : "false");
+    $("#mode-h").setAttribute("aria-pressed", v ? "false" : "true");
+    note.textContent = v ? "竖排 · 向右滚动" : "适合屏幕阅读";
+  }
+  $("#mode-v").addEventListener("click", function () { setMode(true); });
+  $("#mode-h").addEventListener("click", function () { setMode(false); });
+
+  /* ---------- bridges ---------- */
+  var BR = [
+    "第一桥 · 巷口：从钮家巷拐出来，第一眼就撞见河。",
+    "第二桥 · 埠头：埠头边有人洗菜，水声比人声近。",
+    "第三桥 · 糖粥：桥头阿婆的糖粥，三块钱一碗，甜到心里。",
+    "第四桥 · 橹声：橹声从桥洞底下滑过去，一晃就没影了。",
+    "第五桥 · 薜荔：老墙上爬满薜荔，风一过沙沙响。",
+    "第六桥 · 蓝印花布：晾衣绳上的布，风一过，整条巷子都是软的。",
+    "第七桥 · 等雨：雨落下来，桥面亮起一层薄薄的光。"
+  ];
+  var count = 0, seen = {};
+  var countEl = $("#bridge-count"), btext = $("#bridge-text"), tags = $("#bridge-tags");
+  BR.forEach(function (txt, i) {
+    var b = document.createElement("button");
+    b.textContent = "第" + "一二三四五六七"[i] + "桥";
+    b.addEventListener("click", function () { hit(i); });
+    tags.appendChild(b);
+  });
+  function hit(i) {
+    seen[i] = true;
+    var arcs = $$(".arc");
+    if (arcs[i]) arcs[i].classList.add("done");
+    $$("#bridge-tags button")[i].classList.add("on");
+    count = Object.keys(seen).length;
+    countEl.textContent = count;
+    btext.textContent = BR[i];
+  }
+  $$(".arc").forEach(function (a, i) {
+    a.addEventListener("click", function () { hit(i); });
+    a.addEventListener("mouseenter", function () { btext.textContent = BR[i]; });
+  });
+
+  /* ---------- gallery + lightbox ---------- */
+  var POSTERS = [
+    { webp: "assets/poster-01.webp", png: "assets/poster-01.png", t: "半日姑苏", s: "在平江路的第七座石桥上，等一场雨" },
+    { webp: "assets/poster-02.webp", png: "assets/poster-02.png", t: "一碗苏式面，半座姑苏城", s: "枫镇大肉面 · 讲究一碗头汤" },
+    { webp: "assets/poster-03.webp", png: "assets/poster-03.png", t: "一重门，一重景", s: "耦园 · 最像过日子的园林" },
+    { webp: "assets/poster-04.webp", png: "assets/poster-04.png", t: "月落乌啼，霜满天", s: "廊下评弹 · 一句唱得又慢又长" },
+    { webp: "assets/poster-05.webp", png: "assets/poster-05.png", t: "一盏碧螺春", s: "临水茶馆 · 下午四点" },
+    { webp: "assets/poster-06.webp", png: "assets/poster-06.png", t: "七座桥，一条河", s: "从南头走到北头，半天就用完了" }
+  ];
+  var gallery = $("#gallery");
+  POSTERS.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.className = "card reveal";
+    b.innerHTML = '<div class="imgwrap"><span class="no">' + "0" + (i + 1) + '</span><picture><source srcset="' + p.webp + '" type="image/webp" /><img loading="lazy" src="' + p.png + '" alt="' + p.t + ' — ' + p.s + '" /></picture></div>' +
+      '<div class="cap"><span>' + p.t + '</span><em>' + "0" + (i + 1) + ' / 06</em></div>';
+    b.addEventListener("click", function () { openLb(i); });
+    gallery.appendChild(b);
+    if (window.__revObs) window.__revObs.observe(b);
+  });
+
+  var lb = $("#lb"), lbImg = $("#lb-img"), lbCap = $("#lb-cap"), lbDl = $("#lb-dl"), cur = 0;
+  function openLb(i) {
+    cur = (i + POSTERS.length) % POSTERS.length;
+    var p = POSTERS[cur];
+    lbImg.src = p.webp;
+    lbImg.alt = p.t;
+    lbCap.textContent = "0" + (cur + 1) + " / 06 — " + p.t + " · " + p.s;
+    lbDl.href = p.png;
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLb() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+  $("#lb-close").addEventListener("click", closeLb);
+  $("#lb-prev").addEventListener("click", function () { openLb(cur - 1); });
+  $("#lb-next").addEventListener("click", function () { openLb(cur + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") openLb(cur - 1);
+    if (e.key === "ArrowRight") openLb(cur + 1);
+  });
+
+  /* ---------- rain ---------- */
+  var canvas = $("#rain"), ctx = canvas.getContext("2d"), drops = [], rainOn = false, raf = null, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function sizeRain() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    canvas.style.width = r.width + "px";
+    canvas.style.height = r.height + "px";
+    drops = [];
+    var n = Math.min(190, Math.round(r.width / 7));
+    for (var i = 0; i < n; i++) {
+      drops.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, l: (8 + Math.random() * 22) * dpr, v: (5 + Math.random() * 7) * dpr, o: 0.1 + Math.random() * 0.35 });
+    }
+  }
+  function drawRain() {
+    if (!canvas.width) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "rgba(60,75,85,0.55)";
+    ctx.lineWidth = 1 * dpr;
+    ctx.lineCap = "round";
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      ctx.globalAlpha = d.o;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 1.6 * dpr, d.y + d.l); ctx.stroke();
+      d.y += d.v; d.x -= d.v * 0.16;
+      if (d.y > canvas.height) { d.y = -d.l; d.x = Math.random() * canvas.width; }
+      if (d.x < 0) d.x = canvas.width;
+    }
+    ctx.globalAlpha = 1;
+    if (rainOn) raf = requestAnimationFrame(drawRain);
+  }
+  function toggleRain() {
+    rainOn = !rainOn;
+    $("#rain-toggle").setAttribute("aria-pressed", rainOn ? "true" : "false");
+    canvas.classList.toggle("on", rainOn);
+    if (rainOn) {
+      if (!canvas.width) sizeRain();
+      if (!reduce) drawRain(); else drawRain();
+    } else {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  $("#rain-toggle").addEventListener("click", toggleRain);
+  sizeRain();
+  window.addEventListener("resize", function () { sizeRain(); if (rainOn) { if (raf) cancelAnimationFrame(raf); drawRain(); } });
+
+  /* ---------- smooth anchor offset ---------- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      var y = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+})();
+</script>
+</body>
+</html>

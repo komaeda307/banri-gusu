@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>半日姑苏 · H5 微场景｜六张海报</title>
+<meta name="description" content="「半日姑苏」H5 微场景：一条河、七座桥、一碗面，六张同风格海报，向上滑动逐张观看。" />
+<meta name="theme-color" content="#efe7d9" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23b05044'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23f8f3e8' font-family='serif'%3E姑苏%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#2b3a44; --ink-2:#3c4b55; --grey:#6b767c; --line:rgba(43,58,68,.18); --line-2:rgba(43,58,68,.32);
+  --paper:#f4efe5; --paper-2:#efe7d9; --red:#b05044; --ochre:#c8a05a; --sage:#a9b8b2;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"Helvetica Neue","Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --app-h:100dvh;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:#e9e0cf;color:var(--ink);font-family:var(--serif);font-weight:300;
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+.stage{
+  position:relative;width:100%;height:var(--app-h);overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 50% 0%,#f9f5ed 0%,rgba(249,245,237,0) 62%),
+    linear-gradient(180deg,#f6f1e7 0%,#f1eadc 60%,#ece3d2 100%);
+}
+.stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 0 0.32 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(120,96,62,.07) 100%)}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:0 20px;pointer-events:none}
+.hud > *{pointer-events:auto}
+.hud.top{top:0;height:64px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.16em}
+.brand .seal{width:24px;height:24px;background:var(--red);color:#f8f3e8;display:grid;place-items:center;font-size:10px;line-height:1;letter-spacing:0;box-shadow:inset 0 0 0 1.4px rgba(248,243,232,.5)}
+.hud.top .mid{margin-left:auto;font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--grey)}
+.hud.top .to-page{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--ink-2);transition:.25s}
+.hud.top .to-page:hover{background:var(--ink);border-color:var(--ink);color:#f6f1e6}
+.hud.bottom{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom));height:96px;align-items:flex-end;justify-content:space-between;gap:14px}
+.cap{display:flex;align-items:flex-end;gap:12px;min-width:0}
+.cap .no{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--red);border:1px solid rgba(176,80,68,.45);padding:3px 6px;line-height:1;margin-bottom:3px;flex:none}
+.cap .txt{min-width:0}
+.cap b{display:block;font-weight:300;font-size:15px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap i{display:block;font-style:normal;font-size:11px;letter-spacing:.08em;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.save{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--ink-2);transition:.25s;opacity:0;pointer-events:none;transform:translateY(6px)}
+.save.on{opacity:1;pointer-events:auto;transform:none}
+.save:hover{background:var(--ink);border-color:var(--ink);color:#f6f1e6}
+.save svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ---------- dots ---------- */
+.dots{position:absolute;right:14px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:13px;align-items:center;transition:opacity .4s}
+.dots button{width:5px;height:5px;border-radius:50%;background:rgba(43,58,68,.22);transition:.35s;position:relative}
+.dots button::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.dots button.on{background:var(--red);height:16px;border-radius:3px}
+.dots.hide{opacity:0;pointer-events:none}
+
+/* ---------- slides ---------- */
+.viewport{position:absolute;inset:0;overflow:hidden;z-index:2}
+.slides{position:absolute;left:0;top:0;width:100%;will-change:transform;transition:transform .95s cubic-bezier(.16,1,.3,1)}
+.slide{height:var(--app-h);width:100%;display:grid;place-items:center;padding:76px 26px 108px;position:relative}
+@media (prefers-reduced-motion:reduce){.slides{transition:none}}
+
+/* intro */
+.intro{text-align:center}
+.intro .disc{position:absolute;width:min(74vw,330px);aspect-ratio:1;border:1px solid rgba(43,58,68,.16);border-radius:50%;top:22%;left:50%;translate:-50% 0;pointer-events:none}
+.intro .disc::after{content:"";position:absolute;inset:14px;border:1px solid rgba(200,160,90,.35);border-radius:50%}
+.intro .eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--grey);text-transform:uppercase;margin-bottom:22px}
+.intro h1{margin:0;font-weight:200;font-size:clamp(52px,15.5vw,82px);line-height:1.1;letter-spacing:.05em;white-space:nowrap}
+.intro .sub{margin:18px 0 0;font-size:clamp(14px,3.9vw,17px);letter-spacing:.06em;color:var(--ink-2);line-height:1.9}
+.intro .rule{width:38px;height:1px;background:var(--line-2);margin:26px auto}
+.intro .meta{font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--grey);line-height:2}
+.intro .count{margin-top:26px;display:flex;justify-content:center;gap:22px;font-size:12px;letter-spacing:.12em;color:var(--ink-2)}
+.intro .count span{display:flex;flex-direction:column;gap:5px;align-items:center}
+.intro .count b{font-family:var(--sans);font-weight:300;font-size:17px;letter-spacing:.06em;color:var(--red)}
+.intro .count i{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.2em;color:var(--grey)}
+#rain-intro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+
+/* poster slide */
+.pcard{margin:0;width:min(100%,430px);display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(26px) scale(.97);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.slide.is-active .pcard{opacity:1;transform:none}
+.pcard .frame{position:relative;box-shadow:0 26px 50px -26px rgba(43,58,68,.5);border:1px solid rgba(43,58,68,.14);background:var(--paper-2)}
+.pcard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.pcard .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+.pcard figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;color:var(--grey)}
+.pcard figcaption span:first-child{color:var(--ink-2)}
+
+/* outro */
+.outro{text-align:center}
+.outro .q{margin:0;font-size:clamp(20px,5.4vw,27px);font-weight:300;line-height:1.85;letter-spacing:.05em}
+.outro .q small{display:block;margin-top:18px;font-family:var(--sans);font-size:10px;letter-spacing:.26em;color:var(--grey)}
+.outro .btns{display:flex;flex-direction:column;gap:10px;margin-top:34px;align-items:center}
+.outro .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:200px;height:44px;border:1px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.12em;transition:.3s}
+.outro .btn:hover{background:var(--ink);color:#f6f1e6}
+.outro .btn.ghost{border-color:var(--line-2);color:var(--ink-2)}
+.outro .btn.ghost:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.outro .credits{margin-top:30px;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;line-height:2.1;color:var(--grey)}
+
+/* hint */
+.hint{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));translate:-50% 0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;color:var(--grey);transition:opacity .5s;pointer-events:none}
+.hint .chev{width:16px;height:16px;border-right:1px solid var(--ink-2);border-bottom:1px solid var(--ink-2);rotate:45deg;animation:bob 1.8s ease-in-out infinite}
+.hint.hide{opacity:0}
+@keyframes bob{0%,100%{transform:translateY(-4px);opacity:.35}50%{transform:translateY(3px);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.hint .chev{animation:none}}
+
+/* side build */
+.spine{position:absolute;left:16px;top:50%;translate:0 -50%;writing-mode:vertical-rl;font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:rgba(43,58,68,.3);z-index:1;pointer-events:none}
+
+/* progress line */
+.pline{position:absolute;left:0;bottom:0;height:2px;background:var(--red);width:0;z-index:30;transition:width .5s ease}
+
+/* desktop frame */
+@media (min-width:820px){
+  body{display:grid;place-items:center;background:#e6dccb;background-image:radial-gradient(120% 80% at 50% 0%,#f2ebdd 0%,#e6dccb 70%)}
+  .stage{width:438px;height:min(92vh,880px);border:1px solid rgba(43,58,68,.18);box-shadow:0 50px 90px -40px rgba(43,58,68,.55),0 0 0 10px rgba(255,255,255,.35);border-radius:6px;--app-h:min(92vh,880px)}
+  .slide{padding:64px 30px 96px}
+  .hud.top{height:56px;padding:0 24px}
+  .hud.bottom{height:88px;padding:0 24px 14px}
+  .dots{right:18px}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="spine" aria-hidden="true">SUZHOU · HALF A DAY · POSTER SERIES</div>
+
+  <header class="hud top">
+    <a class="brand" href="../"><span class="seal">姑苏</span><span>半日姑苏</span></a>
+    <span class="mid" id="pager">INTRO</span>
+    <a class="to-page" href="../">专题页</a>
+  </header>
+
+  <div class="viewport">
+    <div class="slides" id="slides">
+
+      <!-- 0 intro -->
+      <section class="slide intro is-active" data-type="intro">
+        <canvas id="rain-intro"></canvas>
+        <div class="disc" aria-hidden="true"></div>
+        <div>
+          <div class="eyebrow">Suzhou · A Half Day</div>
+          <h1>半日姑苏</h1>
+          <p class="sub">在平江路的第七座石桥上，等一场雨</p>
+          <div class="rule"></div>
+          <div class="meta">苏州古城微旅行 · 图文系列 · 第 01 期<br />六张同风格海报</div>
+          <div class="count">
+            <span><b>1</b><i>条河</i></span>
+            <span><b>7</b><i>座桥</i></span>
+            <span><b>6</b><i>张海报</i></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- posters -->
+      <section class="slide" data-type="poster" data-i="1">
+        <figure class="pcard">
+          <div class="frame"><picture><source srcset="../assets/poster-01.webp" type="image/webp" /><img src="../assets/poster-01.png" alt="海报 01：半日姑苏" /></picture></div>
+          <figcaption><span>POSTER 01</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" data-type="poster" data-i="2">
+        <figure class="pcard">
+          <div class="frame"><picture><source srcset="../assets/poster-02.webp" type="image/webp" /><img src="../assets/poster-02.png" alt="海报 02：一碗苏式面，半座姑苏城" loading="lazy" /></picture></div>
+          <figcaption><span>POSTER 02</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" data-type="poster" data-i="3">
+        <figure class="pcard">
+          <div class="frame"><picture><source srcset="../assets/poster-03.webp" type="image/webp" /><img src="../assets/poster-03.png" alt="海报 03：一重门，一重景" loading="lazy" /></picture></div>
+          <figcaption><span>POSTER 03</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" data-type="poster" data-i="4">
+        <figure class="pcard">
+          <div class="frame"><picture><source srcset="../assets/poster-04.webp" type="image/webp" /><img src="../assets/poster-04.png" alt="海报 04：月落乌啼，霜满天" loading="lazy" /></picture></div>
+          <figcaption><span>POSTER 04</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" data-type="poster" data-i="5">
+        <figure class="pcard">
+          <div class="frame"><picture><source srcset="../assets/poster-05.webp" type="image/webp" /><img src="../assets/poster-05.png" alt="海报 05：一盏碧螺春" loading="lazy" /></picture></div>
+          <figcaption><span>POSTER 05</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="slide" data-type="poster" data-i="6">
+        <figure class="pcard">
+          <div class="frame"><picture><source srcset="../assets/poster-06.webp" type="image/webp" /><img src="../assets/poster-06.png" alt="海报 06：七座桥，一条河" loading="lazy" /></picture></div>
+          <figcaption><span>POSTER 06</span><span>1080 × 1440</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- outro -->
+      <section class="slide outro" data-type="outro">
+        <div>
+          <p class="q">苏州的好不在景点里，<br />而在这些什么都没做的<br />时间里。<small>—— 半日姑苏 · 走读笔记</small></p>
+          <div class="btns">
+            <a class="btn" href="../">回到图文专题</a>
+            <button class="btn ghost" id="again">再看一遍</button>
+          </div>
+          <div class="credits">「半日姑苏」苏州古城微旅行 · 图文系列<br />撰文 / 设计：梁昱 · 六张海报 1080 × 1440</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="dots hide" id="dots" aria-label="海报索引"></nav>
+
+  <div class="hint" id="hint"><span class="chev"></span>向上滑动</div>
+
+  <footer class="hud bottom">
+    <div class="cap">
+      <span class="no" id="cap-no">01</span>
+      <div class="txt"><b id="cap-t">半日姑苏</b><i id="cap-s">在平江路的第七座石桥上，等一场雨</i></div>
+    </div>
+    <a class="save" id="save" href="../assets/poster-01.png" download="半日姑苏-01.png">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11M7 12l5 5 5-5M5 20h14"/></svg>保存海报
+    </a>
+  </footer>
+
+  <div class="pline" id="pline"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage");
+  var slidesEl = document.getElementById("slides");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dots = document.getElementById("dots");
+  var pager = document.getElementById("pager");
+  var hint = document.getElementById("hint");
+  var save = document.getElementById("save");
+  var capNo = document.getElementById("cap-no");
+  var capT = document.getElementById("cap-t");
+  var capS = document.getElementById("cap-s");
+  var pline = document.getElementById("pline");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var META = {
+    intro: { no: "—", t: "半日姑苏", s: "一条河 · 七座桥 · 一碗面" },
+    1: { no: "01", t: "半日姑苏", s: "在平江路的第七座石桥上，等一场雨" },
+    2: { no: "02", t: "一碗苏式面，半座姑苏城", s: "枫镇大肉面 · 讲究一碗头汤" },
+    3: { no: "03", t: "一重门，一重景", s: "耦园 · 最像过日子的园林" },
+    4: { no: "04", t: "月落乌啼，霜满天", s: "廊下评弹 · 一句唱得又慢又长" },
+    5: { no: "05", t: "一盏碧螺春", s: "临水茶馆 · 下午四点" },
+    6: { no: "06", t: "七座桥，一条河", s: "从南头走到北头，半天就用完了" },
+    outro: { no: "完", t: "半日姑苏", s: "下一条半日线路，我们慢慢走" }
+  };
+
+  var index = 0;
+  var total = slides.length;
+  var animating = false;
+  var touched = false;
+
+  // dots for the 6 posters
+  slides.forEach(function (s, i) {
+    if (s.dataset.type !== "poster") return;
+    var b = document.createElement("button");
+    b.setAttribute("aria-label", "第 " + s.dataset.i + " 张海报");
+    b.addEventListener("click", function () { go(i); });
+    dots.appendChild(b);
+  });
+
+  function appHeight() { return stage.getBoundingClientRect().height; }
+
+  function layout(animate) {
+    slidesEl.style.transition = animate ? "" : "none";
+    slidesEl.style.transform = "translateY(" + (-index * appHeight()) + "px)";
+    if (!animate) { void slidesEl.offsetHeight; slidesEl.style.transition = ""; }
+  }
+
+  function update() {
+    var cur = slides[index];
+    var type = cur.dataset.type;
+    slides.forEach(function (s, i) { s.classList.toggle("is-active", i === index); });
+
+    var meta = META[type === "poster" ? cur.dataset.i : type] || META.intro;
+    capNo.textContent = meta.no;
+    capT.textContent = meta.t;
+    capS.textContent = meta.s;
+
+    var isPoster = type === "poster";
+    save.classList.toggle("on", isPoster);
+    if (isPoster) {
+      save.href = "../assets/poster-0" + cur.dataset.i + ".png";
+      save.setAttribute("download", "半日姑苏-" + cur.dataset.i + ".png");
+    }
+    dots.classList.toggle("hide", !isPoster);
+    Array.prototype.forEach.call(dots.children, function (b, i) {
+      b.classList.toggle("on", isPoster && (i + 1) === Number(cur.dataset.i));
+    });
+
+    pager.textContent = isPoster ? ("0" + cur.dataset.i + " / 06") : (type === "intro" ? "INTRO" : "FIN");
+    pline.style.width = ((index) / (total - 1) * 100) + "%";
+    hint.classList.toggle("hide", index !== 0);
+    if (index > 0) touched = true;
+    if (type === "intro") startRain(); else stopRain();
+  }
+
+  function go(i) {
+    if (animating) return;
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === index) return;
+    animating = true;
+    index = i;
+    layout(true);
+    update();
+    setTimeout(function () { animating = false; }, reduce ? 60 : 780);
+  }
+  function next() { go(index + 1); }
+  function prev() { go(index - 1); }
+
+  /* ---- input: wheel ---- */
+  var wheelLock = 0;
+  window.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) < 8) return;
+    var now = Date.now();
+    if (now < wheelLock) return;
+    wheelLock = now + 820;
+    if (e.deltaY > 0) next(); else prev();
+  }, { passive: true });
+
+  /* ---- input: touch ---- */
+  var startY = 0, startX = 0, dragging = false;
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) return;
+    startY = e.touches[0].clientY; startX = e.touches[0].clientX; dragging = true;
+  }, { passive: true });
+  window.addEventListener("touchend", function (e) {
+    if (!dragging) return;
+    dragging = false;
+    var t = e.changedTouches[0];
+    var dy = startY - t.clientY, dx = startX - t.clientX;
+    if (Math.abs(dy) < 42 || Math.abs(dx) > Math.abs(dy)) return;
+    if (dy > 0) next(); else prev();
+  }, { passive: true });
+
+  /* ---- input: keyboard ---- */
+  window.addEventListener("keydown", function (e) {
+    if (["ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); next(); }
+    else if (["ArrowUp", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); prev(); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(total - 1);
+  });
+
+  document.getElementById("again").addEventListener("click", function () { go(0); });
+
+  /* ---- rain on intro ---- */
+  var canvas = document.getElementById("rain-intro");
+  var ctx = canvas.getContext("2d");
+  var drops = [], raf = null, on = false;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  function sizeCanvas() {
+    var r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    drops = [];
+    var n = Math.min(120, Math.round(r.width / 5));
+    for (var i = 0; i < n; i++) {
+      drops.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, l: (10 + Math.random() * 18) * dpr, v: (4 + Math.random() * 5) * dpr, o: .08 + Math.random() * .22 });
+    }
+  }
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "rgba(60,75,85,.6)";
+    ctx.lineWidth = dpr;
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      ctx.globalAlpha = d.o;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 1.2 * dpr, d.y + d.l); ctx.stroke();
+      d.y += d.v; d.x -= d.v * .18;
+      if (d.y > canvas.height) { d.y = -d.l; d.x = Math.random() * canvas.width; }
+      if (d.x < 0) d.x = canvas.width;
+    }
+    ctx.globalAlpha = 1;
+    if (on) raf = requestAnimationFrame(frame);
+  }
+  function startRain() {
+    if (on || reduce) return;
+    on = true; if (!canvas.width) sizeCanvas(); frame();
+  }
+  function stopRain() {
+    on = false; if (raf) cancelAnimationFrame(raf); raf = null;
+    if (canvas.width) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  /* ---- layout ---- */
+  function onResize() { sizeCanvas(); layout(false); }
+  window.addEventListener("resize", onResize);
+  window.addEventListener("orientationchange", function () { setTimeout(onResize, 260); });
+
+  layout(false);
+  sizeCanvas();
+  update();
+})();
+</script>
+</body>
+</html>
